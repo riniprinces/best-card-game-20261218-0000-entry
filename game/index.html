@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidecrown — Duel of the Four Currents</title>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/animations.css">
+</head>
+<body>
+<main id="stage" aria-label="Tidecrown card duel">
+  <div id="backdrop" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="wave wave-a"></div>
+    <div class="wave wave-b"></div>
+    <div class="spark-field"></div>
+  </div>
+
+  <section id="title-screen" class="screen">
+    <div class="title-suits" aria-hidden="true">
+      <span class="suit-chip ember">▲</span><span class="suit-chip tide">●</span>
+      <span class="suit-chip gale">◆</span><span class="suit-chip stone">■</span>
+    </div>
+    <h1>TIDECROWN</h1>
+    <p class="tagline">Duel of the Four Currents — a telegraphed card battler</p>
+    <div class="rules-card">
+      <p><strong>Read the intent.</strong> Vex, the Tide Revenant, shows the exact card she will strike with. Counter it, shield it, or race her down first.</p>
+      <div class="suit-rules">
+        <span><b class="ember-text">▲ Ember</b> burns for +2</span>
+        <span><b class="tide-text">● Tide</b> heals you</span>
+        <span><b class="gale-text">◆ Gale</b> draws a card</span>
+        <span><b class="stone-text">■ Stone</b> raises shield</span>
+      </div>
+      <p>Chain the same suit for a rising combo. Match a pair of values for +4. Same suit as her intent <em>counters</em> it for half damage. First to 0 life loses. You start at 30 ♥.</p>
+      <p class="keys">Mouse: click a card to play it · Keys 1–6 play · Space ends turn · R restarts</p>
+    </div>
+    <button id="start-button" type="button">⚔ &nbsp;Begin the duel</button>
+    <p class="title-foot">Energy refills and grows each round · Shared deck of 40 cards · No two duels alike</p>
+  </section>
+
+  <section id="table-screen" class="screen hidden">
+    <header id="opponent-bar" class="duelist-bar opponent"></header>
+    <div id="opponent-hand" class="hand opponent-hand" aria-label="Opponent hand"></div>
+    <div id="intent-banner" role="status"></div>
+
+    <div id="field">
+      <div id="field-label">THE CURRENT</div>
+      <div id="field-cards"></div>
+      <div id="combo-meter"></div>
+      <div id="battle-log" aria-live="polite"></div>
+    </div>
+
+    <div id="player-row">
+      <div id="player-bar" class="duelist-bar player"></div>
+      <div id="pile-counts"></div>
+      <button id="end-turn-button" type="button">End turn ⏎</button>
+    </div>
+    <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+    <div id="turn-banner" class="hidden"></div>
+    <div id="damage-layer" aria-hidden="true"></div>
+  </section>
+
+  <section id="end-screen" class="screen hidden"></section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

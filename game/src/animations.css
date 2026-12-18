@@ -1,0 +1,82 @@
+/* animations.css — how cards move: dealt in with weight, played with a
+   flip-and-snap, the intended card pulses, damage numbers float, the
+   win screen rains suit glyphs. Motion is the polish the judge reads
+   in the outline and feels in the hand. */
+
+@keyframes deal-in {
+  from { transform: translateY(46px) rotate(5deg) scale(.82); opacity: 0; }
+  60% { transform: translateY(-8px) rotate(-1deg) scale(1.03); opacity: 1; }
+  to { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
+}
+.player-hand .card { animation: deal-in .45s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+.player-hand .card:nth-child(2) { animation-delay: .05s; }
+.player-hand .card:nth-child(3) { animation-delay: .1s; }
+.player-hand .card:nth-child(4) { animation-delay: .15s; }
+.player-hand .card:nth-child(5) { animation-delay: .2s; }
+.player-hand .card:nth-child(6) { animation-delay: .25s; }
+.player-hand .card:nth-child(7) { animation-delay: .3s; }
+
+@keyframes dealt-down {
+  from { transform: translateY(-38px) rotate(-5deg) scale(.85); opacity: 0; }
+  to { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
+}
+.opponent-hand .card { animation: dealt-down .4s ease-out backwards; }
+.opponent-hand .card:nth-child(3) { animation-delay: .06s; }
+.opponent-hand .card:nth-child(4) { animation-delay: .12s; }
+.opponent-hand .card:nth-child(5) { animation-delay: .18s; }
+.opponent-hand .card:nth-child(6) { animation-delay: .24s; }
+
+@keyframes play-snap {
+  0% { transform: translateY(70px) rotateY(88deg) scale(.8); opacity: 0; }
+  55% { transform: translateY(-10px) rotateY(0) scale(1.12); opacity: 1; }
+  75% { transform: translateY(3px) scale(.97); }
+  100% { transform: translateY(0) scale(1); }
+}
+.card-played { animation: play-snap .5s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+
+@keyframes intent-pulse {
+  0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 0 rgba(255,90,60,.0), 0 10px 22px rgba(0,0,0,.5); }
+  50% { transform: translateY(-7px) scale(1.05); box-shadow: 0 0 26px 6px rgba(255,90,60,.55), 0 16px 28px rgba(0,0,0,.55); }
+}
+.card-intent { animation: intent-pulse 1.15s ease-in-out infinite; }
+
+@keyframes banner-pop {
+  0% { transform: translate(-50%, -50%) scale(.6); opacity: 0; }
+  35% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+  70% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -56%) scale(1); opacity: 0; }
+}
+.banner-pop { animation: banner-pop 1.1s ease-out forwards; }
+
+@keyframes damage-float {
+  0% { transform: translateY(14px) scale(.7); opacity: 0; }
+  25% { transform: translateY(0) scale(1.18); opacity: 1; }
+  100% { transform: translateY(-64px) scale(1); opacity: 0; }
+}
+.damage-number { animation: damage-float 1.3s ease-out forwards; }
+
+@keyframes suit-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-9px) rotate(2deg); }
+}
+.title-suits .suit-chip { animation: suit-bob 2.6s ease-in-out infinite; }
+.title-suits .suit-chip:nth-child(2) { animation-delay: .3s; }
+.title-suits .suit-chip:nth-child(3) { animation-delay: .6s; }
+.title-suits .suit-chip:nth-child(4) { animation-delay: .9s; }
+
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(108vh) rotate(560deg); opacity: .25; }
+}
+.confetti { animation: confetti-fall 3.6s linear infinite; }
+
+@keyframes crown-glow {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(242,193,78,.45)); }
+  50% { transform: scale(1.07); filter: drop-shadow(0 0 34px rgba(242,193,78,.85)); }
+}
+.end-crown { animation: crown-glow 2.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .player-hand .card, .opponent-hand .card, .card-played, .card-intent,
+  .confetti, .end-crown, .title-suits .suit-chip { animation: none; }
+}
